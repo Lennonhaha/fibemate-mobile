@@ -47,7 +47,16 @@
     "nanoid": ">=3.3.18",
     "zod": ">=4.6.6",
     "node-forge": ">=1.4.1",
-    "glob": "^14.0.6"
+    "glob": {
+      ".": "^14.0.6",
+      "minimatch": ">=11.0.10"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": ">=11.0.10"
+    },
+    "@expo/fingerprint": {
+      "minimatch": ">=11.0.10"
+    }
   },
   "license": "GPL-3.0-only"
 }
