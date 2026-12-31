@@ -437,5 +437,5 @@
     }
   };
 
-  window.SM4GCM = SM4GCM; if(typeof module!==undefined)module.exports=SM4GCM;
+  window.SM4GCM = SM4GCM; if(typeof module !== 'undefined')module.exports=SM4GCM;
 })();
