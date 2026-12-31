@@ -266,5 +266,5 @@
     }
   };
 
-  window.SM3Hash = SM3Hash; if(typeof module!==undefined)module.exports=SM3Hash;
+  window.SM3Hash = SM3Hash; if(typeof module !== 'undefined')module.exports=SM3Hash;
 })();
