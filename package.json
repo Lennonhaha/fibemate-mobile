@@ -41,6 +41,9 @@
     "test": "node --no-warnings --test test/*.node.cjs"
   },
   "private": true,
+  "engines": {
+    "node": "20 || >=22"
+  },
   "overrides": {
     "plist": ">=5.0.1 <6",
     "decode-uri-component": ">=0.5.0",
