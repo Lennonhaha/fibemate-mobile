@@ -89,6 +89,14 @@ Changes to `main` must pass the required checks:
 CI also runs advisory steps (Expo SDK alignment, Expo doctor, PQC dependency
 alignment). We do **not** claim independent human review of any change.
 
+## Scorecard Governance
+
+OpenSSF Scorecard checks that do not describe a fixable code defect are recorded in
+[`.github/scorecard-governance.json`](.github/scorecard-governance.json), with the
+evidence and either a clearing condition or a proposed limitation awaiting explicit
+maintainer acceptance. Branch protection is not relaxed and Code Scanning alerts are
+not dismissed to make those checks green.
+
 ## Disclosure Timeline
 
 - **Day 0**: vulnerability reported

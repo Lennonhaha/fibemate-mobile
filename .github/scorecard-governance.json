@@ -1,0 +1,85 @@
+{
+  "schema": "fibemate.scorecard-governance/1",
+  "repository": "Lennonhaha/fibemate-mobile",
+  "recorded_at": "2027-01-02",
+  "scope": "4 governance alerts; the 2 TokenPermissionsID alerts (4, 5) are code-fix items on the P1-B branch",
+  "measurement": {
+    "observed_at": "2027-01-02",
+    "open_code_scanning_alerts": 6,
+    "governance_alerts": 4,
+    "alert_tool": "OpenSSF Scorecard v5.7.0",
+    "remote_main": "f449c3840114e00a2829cb905c9d5c422b6e6ab4",
+    "repository_created_at": "2026-09-07T01:13:04Z"
+  },
+  "policy": "Alerts are not dismissed or renamed. Each item records either a clearing condition that needs no waiver or a documented limitation awaiting explicit maintainer acceptance, with evidence. Branch protection is not relaxed to hide a finding.",
+  "items": [
+    {
+      "alert_number": 3,
+      "rule": "BranchProtectionID",
+      "scorecard_message": "score is 4: branch protection is not maximal on development and all release branches",
+      "disposition": "accepted-structural-limitation",
+      "owner": "Lennonhaha",
+      "accepted_by": "Lennonhaha",
+      "reason": "Single-maintainer repository: no second person exists to approve changes, require CODEOWNERS review, or approve the last push. Four warnings (stale review dismissal, required approvers, CODEOWNERS review, last-push approval) describe controls that require a second reviewer or reduce protection; the repository does not relax its existing protection to hide the finding.",
+      "evidence": [
+        "GET repos/Lennonhaha/fibemate-mobile/branches/main/protection: enforce_admins=true, required_approving_review_count=0, required_status_checks=['Lint + Type-check + Test (Expo)', 'dco', 'interop', 'Analyze (javascript-typescript)']",
+        "SECURITY.md#code-review-status states the single-maintainer limitation"
+      ],
+      "acceptance_refs": [
+        "SECURITY.md#code-review-status",
+        "https://github.com/Lennonhaha/fibemate/blob/main/docs/ENGINEERING-GATES.md#alert-taxonomy-scorecard-alerts-are-not-codeql-alerts"
+      ],
+      "acceptance_status": "accepted-by-maintainer"
+    },
+    {
+      "alert_number": 7,
+      "rule": "CodeReviewID",
+      "scorecard_message": "score is 0: Found 0/9 approved changesets -- score normalized to 0",
+      "disposition": "accepted-structural-limitation",
+      "owner": "Lennonhaha",
+      "accepted_by": "Lennonhaha",
+      "reason": "Single maintainer; no merged change is approved by a second person. Required CI checks run, but independent human review is not claimed. Setting an approving-review requirement would block the maintainer's own PRs.",
+      "evidence": [
+        "GitHub Code Scanning alert 7: 0/9 approved changesets",
+        "SECURITY.md#code-review-status states the single-maintainer limitation and the required gates"
+      ],
+      "acceptance_refs": [
+        "SECURITY.md#code-review-status",
+        "https://github.com/Lennonhaha/fibemate/blob/main/docs/ENGINEERING-GATES.md#alert-taxonomy-scorecard-alerts-are-not-codeql-alerts"
+      ],
+      "acceptance_status": "accepted-by-maintainer"
+    },
+    {
+      "alert_number": 6,
+      "rule": "FuzzingID",
+      "scorecard_message": "score is 0: project is not fuzzed",
+      "disposition": "accepted-limitation",
+      "owner": "Lennonhaha",
+      "accepted_by": "Lennonhaha",
+      "reason": "No fuzzer integration (OSS-Fuzz, ClusterFuzzLite, or fast-check) is configured. The node:test suite covers deterministic guards, not coverage-guided fuzzing. No fuzzing integration is claimed.",
+      "evidence": [
+        "GitHub Code Scanning alert 6: no fuzzer integrations found",
+        "No .clusterfuzzlite directory, no fast-check dependency or import in the repository"
+      ],
+      "acceptance_refs": [],
+      "acceptance_status": "accepted-by-maintainer"
+    },
+    {
+      "alert_number": 8,
+      "rule": "CIIBestPracticesID",
+      "scorecard_message": "score is 0: no effort to earn an OpenSSF best practices badge detected",
+      "disposition": "accepted-external-limitation",
+      "owner": "Lennonhaha",
+      "accepted_by": "Lennonhaha",
+      "reason": "The OpenSSF Best Practices badge requires a maintainer-owned account and an external self-assessment on bestpractices.dev; it cannot be earned by a repository file change. No badge is claimed. The project is a single-maintainer, unfunded project (SECURITY.md#bug-bounty).",
+      "evidence": [
+        "GitHub Code Scanning alert 8: score is 0, no badge detected",
+        "SECURITY.md#bug-bounty states the project is a single-maintainer project without funding"
+      ],
+      "acceptance_refs": [
+        "SECURITY.md#bug-bounty"
+      ],
+      "acceptance_status": "accepted-by-maintainer"
+    }
+  ]
+}
