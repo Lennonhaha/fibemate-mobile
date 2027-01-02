@@ -15,7 +15,8 @@
 #   - Enforced with step outputs + `if:`. A bare `exit 0` inside a step only
 #     ends that step — it does NOT stop the job (2026-10-18 fix)
 #   - Uses --squash --delete-branch
-#   - scopes: contents:write + pull-requests:write (no admin needed)
+#   - GITHUB_TOKEN is read-only (check-runs + labels); the write that enables
+#     auto-merge comes from the GitHub App token, not from workflow permissions
 
 name: Dependabot auto-merge
 
@@ -25,8 +26,10 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  checks: read
+  issues: read
+  pull-requests: read
 
 concurrency:
   group: dependabot-auto-merge-${{ github.event.pull_request.number }}
